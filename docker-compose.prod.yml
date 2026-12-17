@@ -1,0 +1,19 @@
+services:
+  app:
+    image: ghcr.io/vitorhugo-dotnet/jobapplytracker-backend:latest
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: "jdbc:postgresql://postgres:5432/${DB_NAME}"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.3'
+          memory: 512M
+    networks:
+      - infra_network
+    ports: !reset []
+
+networks:
+  infra_network:
+    name: infra_network
+    external: true
